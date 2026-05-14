@@ -1,0 +1,233 @@
+---
+const stats = [
+  { value: '3+',  label: 'Tahun Pengalaman' },
+  { value: '10+', label: 'Klien Aktif' },
+  { value: '5',   label: 'Platform Dikuasai' },
+];
+
+const badges = ['Growth-Driven', 'Data-Focused', 'Result-Oriented'];
+---
+
+<section id="about" class="whyme">
+
+  <!-- Subtle separator from previous section -->
+  <div class="whyme__sep" aria-hidden="true"></div>
+
+  <div class="container whyme__inner">
+
+    <!-- Left: copy -->
+    <div class="whyme__copy">
+      <span class="whyme__label">
+        <span class="whyme__label-dot"></span>
+        Why Me
+      </span>
+
+      <h2 class="whyme__heading">Why work<br />with me</h2>
+
+      <p class="whyme__body">
+        Saya tidak asal jalankan campaign. Setiap keputusan didasarkan
+        pada data — dari pemilihan audience, struktur funnel, hingga
+        iterasi kreatif. Hasilnya bisa diukur, bisa diulang, dan
+        terus ditingkatkan.
+      </p>
+
+      <div class="whyme__badges">
+        {badges.map((b) => <span class="whyme__badge">{b}</span>)}
+      </div>
+    </div>
+
+    <!-- Right: stats block -->
+    <div class="whyme__stats">
+      {stats.map((s) => (
+        <div class="whyme__stat">
+          <span class="whyme__stat-value">{s.value}</span>
+          <span class="whyme__stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .whyme {
+    --h-bg: #080a0f;
+    --h-surface: rgba(255, 255, 255, 0.035);
+    --h-border: rgba(255, 255, 255, 0.08);
+    --h-border-bright: rgba(255, 255, 255, 0.14);
+    --h-text: #f0f0f0;
+    --h-muted: rgba(240, 240, 240, 0.45);
+    --h-accent: #4F8EF7;
+    --h-accent-dim: rgba(79, 142, 247, 0.12);
+    --h-accent-glow: rgba(79, 142, 247, 0.25);
+
+    background-color: var(--h-bg);
+    position: relative;
+  }
+
+  .whyme__sep {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--h-border-bright), transparent);
+  }
+
+  .whyme__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* ─── Left copy ─── */
+  .whyme__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  /* Section label — same pattern as Hero tag */
+  .whyme__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--h-muted);
+    background: var(--h-surface);
+    border: 1px solid var(--h-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.875rem;
+    width: fit-content;
+  }
+
+  .whyme__label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--h-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--h-accent-glow);
+  }
+
+  .whyme__heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
+    color: var(--h-text);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .whyme__body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--h-muted);
+    max-width: 44ch;
+  }
+
+  /* Badges */
+  .whyme__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .whyme__badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--h-accent);
+    background: var(--h-accent-dim);
+    border: 1px solid rgba(79, 142, 247, 0.25);
+    border-radius: 999px;
+    padding: 0.3rem 0.875rem;
+  }
+
+  /* ─── Right: stats block ─── */
+  .whyme__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--h-border-bright);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--h-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .whyme__stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 2.25rem;
+    border-bottom: 1px solid var(--h-border);
+    transition: background-color 0.2s ease;
+    position: relative;
+  }
+
+  /* Accent line on left edge on hover */
+  .whyme__stat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--h-accent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .whyme__stat:hover::before {
+    opacity: 1;
+  }
+
+  .whyme__stat:last-child {
+    border-bottom: none;
+  }
+
+  .whyme__stat:hover {
+    background-color: var(--h-accent-dim);
+  }
+
+  .whyme__stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    color: var(--h-accent);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .whyme__stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    color: var(--h-muted);
+    text-align: right;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 767px) {
+    .whyme__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .whyme__stat {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .whyme__body {
+      max-width: none;
+    }
+  }
+</style>

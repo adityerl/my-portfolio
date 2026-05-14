@@ -1,0 +1,272 @@
+---
+const services = [
+  {
+    name: 'Meta Ads',
+    desc: 'Full funnel campaign management, dari creative strategy sampai optimasi ROAS harian.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4 18.5c0 2.485 1.567 4.5 3.5 4.5 .933 0 1.8-.467 2.5-1.233C10.7 20.733 11.867 19 13.2 19c1.333 0 2.333 1.467 3.267 2.767.7.966 1.566 1.733 2.533 1.733 1.933 0 3.5-2.015 3.5-4.5 0-1.3-.367-2.467-1-3.3C20.833 14.867 19.5 14 18 14c-1.367 0-2.467.733-3.433 1.9-.367.433-.7.9-1.033 1.367-.3-.467-.633-.934-1-1.367C11.567 14.733 10.467 14 9.1 14c-1.5 0-2.833.867-3.5 2.2-.4.833-.6 1.733-.6 2.3z" fill="#1877F2"/>
+      <path d="M9.1 14c1.367 0 2.467.733 3.434 1.9.366.433.7.9 1 1.367.333-.467.666-.934 1.033-1.367C15.533 14.733 16.633 14 18 14c1.5 0 2.833.867 3.5 2.2" stroke="#1877F2" stroke-width="0" fill="none"/>
+    </svg>`,
+  },
+  {
+    name: 'TikTok Ads',
+    desc: 'Short-form video ads strategy untuk brand awareness dan konversi yang terukur.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M21.5 7.5c.267 1.433 1.133 2.633 2.5 3.3v2.9c-1.333 0-2.567-.433-3.567-1.133V18c0 3.314-2.686 6-6 6s-6-2.686-6-6 2.686-6 6-6c.233 0 .467.013.7.04v2.96a3.05 3.05 0 00-.7-.08 3 3 0 100 6 3 3 0 003-3V7.5h4.067z" fill="white"/>
+      <path d="M21.5 7.5c.267 1.433 1.133 2.633 2.5 3.3v2.9c-1.333 0-2.567-.433-3.567-1.133V18c0 3.314-2.686 6-6 6s-6-2.686-6-6 2.686-6 6-6c.233 0 .467.013.7.04v2.96a3.05 3.05 0 00-.7-.08 3 3 0 100 6 3 3 0 003-3V7.5h4.067z" fill="#69C9D0" fill-opacity="0.5"/>
+      <path d="M20.5 6.5c.267 1.433 1.133 2.633 2.5 3.3v2.9c-1.333 0-2.567-.433-3.567-1.133V17c0 3.314-2.686 6-6 6s-6-2.686-6-6 2.686-6 6-6c.233 0 .467.013.7.04v2.96a3.05 3.05 0 00-.7-.08 3 3 0 100 6 3 3 0 003-3V6.5H20.5z" fill="white"/>
+    </svg>`,
+  },
+  {
+    name: 'Google SEM',
+    desc: 'Search campaign berbasis intent untuk traffic berkualitas tinggi dan conversion rate optimal.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M24.5 16.2c0-.6-.054-1.2-.154-1.767H16v3.35h4.767a4.075 4.075 0 01-1.767 2.666v2.217h2.858C23.467 21.15 24.5 18.9 24.5 16.2z" fill="#4285F4"/>
+      <path d="M16 25c2.383 0 4.383-.792 5.842-2.142l-2.859-2.217c-.791.533-1.808.85-2.983.85-2.3 0-4.25-1.55-4.942-3.633H8.108v2.283A8.999 8.999 0 0016 25z" fill="#34A853"/>
+      <path d="M11.058 17.858A5.406 5.406 0 0110.767 16c0-.65.117-1.275.291-1.858v-2.284H8.109A9.003 9.003 0 007 16c0 1.45.35 2.825.967 4.042l3.091-2.184z" fill="#FBBC05"/>
+      <path d="M16 10.508c1.3 0 2.467.45 3.383 1.325l2.534-2.533C20.375 7.792 18.375 7 16 7a8.999 8.999 0 00-7.892 4.658l3.05 2.284C11.75 12.058 13.7 10.508 16 10.508z" fill="#EA4335"/>
+    </svg>`,
+  },
+  {
+    name: 'SEO & Content',
+    desc: 'Technical SEO, content strategy, dan GEO optimization untuk organic growth jangka panjang.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="14.5" cy="14.5" r="6.5" stroke="#4F8EF7" stroke-width="2"/>
+      <path d="M19.5 19.5L25 25" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M11.5 14.5h6M14.5 11.5v6" stroke="#4F8EF7" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+  },
+  {
+    name: 'Shopee Ads',
+    desc: 'Product listing optimization dan iklan berbayar di ekosistem Shopee untuk penjualan maksimal.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M11 13V11a5 5 0 1110 0v2" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round"/>
+      <rect x="7" y="13" width="18" height="13" rx="2" fill="#EE4D2D"/>
+      <circle cx="13" cy="19.5" r="1.5" fill="white"/>
+      <circle cx="19" cy="19.5" r="1.5" fill="white"/>
+    </svg>`,
+  },
+  {
+    name: 'Growth Strategy',
+    desc: 'AARRR funnel mapping, ICE scoring, dan eksperimen berbasis data untuk skalabilitas bisnis.',
+    icon: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M6 22l5.5-6 4 4L22 12" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 12h3v3" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 26h20" stroke="rgba(79,142,247,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+  },
+];
+---
+
+<section id="services" class="services">
+  <div class="container">
+
+    <div class="services__header">
+      <h2 class="services__heading">What I offer</h2>
+      <p class="services__sub">Solusi lengkap untuk pertumbuhan bisnis digital kamu.</p>
+    </div>
+
+    <div class="services__grid">
+      {services.map((s) => (
+        <article class="services__card">
+          <div class="services__icon" set:html={s.icon} />
+          <h3 class="services__name">{s.name}</h3>
+          <p class="services__desc">{s.desc}</p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .services {
+    --h-bg: #080a0f;
+    --h-surface: rgba(255, 255, 255, 0.035);
+    --h-border: rgba(255, 255, 255, 0.08);
+    --h-border-bright: rgba(255, 255, 255, 0.14);
+    --h-text: #f0f0f0;
+    --h-muted: rgba(240, 240, 240, 0.45);
+    --h-accent: #4F8EF7;
+    --h-accent-dim: rgba(79, 142, 247, 0.12);
+    --h-accent-glow: rgba(79, 142, 247, 0.25);
+
+    background-color: var(--h-bg);
+    position: relative;
+  }
+
+  /* Subtle top border separator from Hero */
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--h-border-bright), transparent);
+  }
+
+  .services__header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .services__heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    color: var(--h-text);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+  }
+
+  .services__sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--h-muted);
+    line-height: 1.6;
+  }
+
+  /* Grid */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--h-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* Card */
+  .services__card {
+    background-color: var(--h-bg);
+    border-right: 1px solid var(--h-border);
+    border-bottom: 1px solid var(--h-border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: default;
+    transition:
+      background-color 0.22s ease,
+      box-shadow 0.22s ease;
+    position: relative;
+  }
+
+  /* Remove right border on last column, bottom border on last row */
+  .services__card:nth-child(3n) {
+    border-right: none;
+  }
+
+  .services__card:nth-child(n+4) {
+    border-bottom: none;
+  }
+
+  .services__card:hover {
+    background-color: rgba(79, 142, 247, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(79, 142, 247, 0.3);
+  }
+
+  /* Accent line top on hover */
+  .services__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--h-accent);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .services__card:hover::before {
+    opacity: 1;
+  }
+
+  /* Icon container */
+  .services__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--h-surface);
+    border: 1px solid var(--h-border);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+    flex-shrink: 0;
+  }
+
+  .services__card:hover .services__icon {
+    background-color: var(--h-accent-dim);
+    border-color: rgba(79, 142, 247, 0.3);
+  }
+
+  .services__name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--h-text);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition: color 0.22s ease;
+  }
+
+  .services__card:hover .services__name {
+    color: #ffffff;
+  }
+
+  .services__desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--h-muted);
+    transition: color 0.22s ease;
+  }
+
+  .services__card:hover .services__desc {
+    color: rgba(240, 240, 240, 0.65);
+  }
+
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services__card:nth-child(3n) {
+      border-right: 1px solid var(--h-border);
+    }
+
+    .services__card:nth-child(2n) {
+      border-right: none;
+    }
+
+    .services__card:nth-child(n+4) {
+      border-bottom: 1px solid var(--h-border);
+    }
+
+    .services__card:nth-child(n+5) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services__card {
+      border-right: none;
+    }
+
+    .services__card:last-child {
+      border-bottom: none;
+    }
+
+    .services__card:nth-child(n+4) {
+      border-bottom: 1px solid var(--h-border);
+    }
+  }
+</style>

@@ -1,0 +1,262 @@
+---
+---
+
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+
+    <!-- Logo -->
+    <a href="#hero" class="navbar__logo">Cha2</a>
+
+    <!-- Nav links -->
+    <nav class="navbar__nav" aria-label="Main navigation">
+      <a href="#services" class="navbar__link">Services</a>
+      <a href="#work" class="navbar__link">Work</a>
+      <a href="#about" class="navbar__link">About</a>
+      <a href="#contact" class="navbar__link">Contact</a>
+    </nav>
+
+    <!-- CTA -->
+    <a href="#contact" class="navbar__cta">Book a call</a>
+
+    <!-- Mobile hamburger -->
+    <button class="navbar__burger" aria-label="Toggle menu" aria-expanded="false" id="navbar-burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile" id="navbar-mobile" aria-hidden="true">
+    <nav class="navbar__mobile-nav">
+      <a href="#services" class="navbar__mobile-link">Services</a>
+      <a href="#work" class="navbar__mobile-link">Work</a>
+      <a href="#about" class="navbar__mobile-link">About</a>
+      <a href="#contact" class="navbar__mobile-link">Contact</a>
+      <a href="#contact" class="navbar__mobile-cta">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const navbar  = document.getElementById('navbar')!;
+  const burger  = document.getElementById('navbar-burger')!;
+  const mobile  = document.getElementById('navbar-mobile')!;
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('navbar--scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    mobile.setAttribute('aria-hidden', String(open));
+    mobile.classList.toggle('navbar__mobile--open', !open);
+    burger.classList.toggle('navbar__burger--open', !open);
+  });
+
+  mobile.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.setAttribute('aria-expanded', 'false');
+      mobile.setAttribute('aria-hidden', 'true');
+      mobile.classList.remove('navbar__mobile--open');
+      burger.classList.remove('navbar__burger--open');
+    });
+  });
+</script>
+
+<style>
+  .navbar {
+    --h-bg: #080a0f;
+    --h-border: rgba(255, 255, 255, 0.08);
+    --h-text: #f0f0f0;
+    --h-muted: rgba(240, 240, 240, 0.45);
+    --h-accent: #4F8EF7;
+    --h-accent-glow: rgba(79, 142, 247, 0.25);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    /* Transparent at top */
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+
+  /* Scrolled state: dark frosted glass */
+  .navbar--scrolled {
+    background-color: rgba(8, 10, 15, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--h-border);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  /* ─── Logo ─── */
+  .navbar__logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--h-text);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+
+  .navbar__logo:hover {
+    color: var(--h-accent);
+  }
+
+  /* ─── Nav links ─── */
+  .navbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .navbar__link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--h-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .navbar__link:hover {
+    color: var(--h-text);
+  }
+
+  /* ─── CTA button ─── */
+  .navbar__cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--h-accent);
+    text-decoration: none;
+    padding: 0.5rem 1.125rem;
+    border-radius: 7px;
+    border: 1px solid rgba(79, 142, 247, 0.45);
+    background: rgba(79, 142, 247, 0.08);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .navbar__cta:hover {
+    background-color: rgba(79, 142, 247, 0.16);
+    border-color: rgba(79, 142, 247, 0.7);
+    box-shadow: 0 0 16px var(--h-accent-glow);
+  }
+
+  /* ─── Hamburger ─── */
+  .navbar__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .navbar__burger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background-color: var(--h-muted);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+
+  .navbar__burger--open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .navbar__burger--open span:nth-child(2) {
+    opacity: 0;
+  }
+  .navbar__burger--open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* ─── Mobile menu ─── */
+  .navbar__mobile {
+    display: none;
+    border-top: 1px solid var(--h-border);
+    background-color: rgba(8, 10, 15, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .navbar__mobile--open {
+    display: block;
+  }
+
+  .navbar__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem 1.5rem;
+    gap: 0.25rem;
+  }
+
+  .navbar__mobile-link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--h-muted);
+    text-decoration: none;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--h-border);
+    transition: color 0.15s ease;
+  }
+
+  .navbar__mobile-link:hover {
+    color: var(--h-accent);
+  }
+
+  .navbar__mobile-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--h-accent);
+    text-decoration: none;
+    text-align: center;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 7px;
+    border: 1px solid rgba(79, 142, 247, 0.45);
+    background: rgba(79, 142, 247, 0.08);
+    display: block;
+    transition: background-color 0.2s ease;
+  }
+
+  .navbar__mobile-cta:hover {
+    background-color: rgba(79, 142, 247, 0.16);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 767px) {
+    .navbar__nav,
+    .navbar__cta {
+      display: none;
+    }
+
+    .navbar__burger {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,685 @@
+---
+---
+
+<section id="hero" class="hero">
+
+  <!-- Abstract background layers -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__bg-glow hero__bg-glow--1"></div>
+    <div class="hero__bg-glow hero__bg-glow--2"></div>
+    <div class="hero__bg-noise"></div>
+  </div>
+
+  <div class="container hero__inner">
+
+    <!-- Left: Copy -->
+    <div class="hero__copy">
+
+      <h1 class="hero__headline">
+        Grow your<br />
+        <span class="hero__headline-em">business,</span><br />
+        <span class="hero__headline-dim">master every move.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Bantu bisnis kamu tumbuh dengan strategi iklan berbasis data —
+        Meta Ads, TikTok, Google SEM, dan SEO yang benar-benar bekerja.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#contact" class="hero__btn-primary">
+          Book a call
+        </a>
+        <a href="#work" class="hero__btn-secondary">
+          Lihat portfolio
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero__clients">
+        <span class="hero__clients-label">Worked with</span>
+        <div class="hero__clients-list">
+          <span class="hero__client-name">Moorgen</span>
+          <span class="hero__clients-sep">·</span>
+          <span class="hero__client-name">Wholesome</span>
+          <span class="hero__clients-sep">·</span>
+          <span class="hero__client-name">datalake.id</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Floating visual cards -->
+    <div class="hero__visual" aria-hidden="true">
+
+      <!-- Abstract hero image -->
+      <div class="hero__image-wrap">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1679082307672-02ebf0ba9b9a?q=80&w=1170"
+          alt=""
+          class="hero__image"
+          loading="eager"
+          width="800"
+          height="600"
+        />
+        <div class="hero__image-overlay"></div>
+      </div>
+
+      <!-- ROAS metric card -->
+      <div class="hero__card hero__card--roas">
+        <div class="hero__card-top">
+          <span class="hero__card-icon">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M1.5 11L5.5 6.5l3 3L13 3" stroke="#4F8EF7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="hero__card-eyebrow">Rata-rata ROAS</span>
+        </div>
+        <div class="hero__card-value">+3.2×</div>
+        <div class="hero__card-bar">
+          <div class="hero__card-bar-track">
+            <div class="hero__card-bar-fill"></div>
+          </div>
+          <span class="hero__card-bar-label">vs industry avg</span>
+        </div>
+      </div>
+
+      <!-- Approach card -->
+      <div class="hero__card hero__card--approach">
+        <div class="hero__approach-indicator">
+          <span class="hero__approach-dot"></span>
+          <span class="hero__approach-line"></span>
+        </div>
+        <div class="hero__approach-copy">
+          <div class="hero__approach-title">Growth-Driven · Data-Focused</div>
+          <div class="hero__approach-sub">Result-Oriented</div>
+        </div>
+      </div>
+
+      <!-- Active clients pill -->
+      <div class="hero__pill">
+        <span class="hero__pill-num">10+</span>
+        <span class="hero__pill-sep">·</span>
+        <span class="hero__pill-text">Klien Aktif</span>
+      </div>
+
+      <!-- Experience badge -->
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        3+ Tahun Pengalaman
+      </div>
+
+      <!-- Decorative rings -->
+      <div class="hero__ring hero__ring--1"></div>
+      <div class="hero__ring hero__ring--2"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ─── Dark theme tokens scoped to hero ─── */
+  .hero {
+    --h-bg: #080a0f;
+    --h-surface: rgba(255, 255, 255, 0.035);
+    --h-surface-hover: rgba(255, 255, 255, 0.06);
+    --h-border: rgba(255, 255, 255, 0.08);
+    --h-border-bright: rgba(255, 255, 255, 0.14);
+    --h-text: #f0f0f0;
+    --h-muted: rgba(240, 240, 240, 0.45);
+    --h-accent: #4F8EF7;
+    --h-accent-dim: rgba(79, 142, 247, 0.15);
+    --h-accent-glow: rgba(79, 142, 247, 0.35);
+    --h-green: #34d399;
+
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--h-bg);
+    padding-top: 7rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ─── Background layers ─── */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero__bg-glow--1 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 142, 247, 0.12) 0%, transparent 70%);
+    top: -10%;
+    right: 10%;
+    filter: blur(40px);
+  }
+
+  .hero__bg-glow--2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+    bottom: 5%;
+    left: 5%;
+    filter: blur(60px);
+  }
+
+  .hero__bg-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ─── Layout ─── */
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* ─── Copy ─── */
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .hero__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--h-muted);
+    background: var(--h-surface);
+    border: 1px solid var(--h-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.875rem;
+    width: fit-content;
+  }
+
+  .hero__tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--h-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--h-accent-glow);
+  }
+
+  .hero__headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 500;
+    font-size: clamp(3rem, 5.5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--h-text);
+  }
+
+  .hero__headline-em {
+    color: var(--h-accent);
+  }
+
+  .hero__headline-dim {
+    color: rgba(240, 240, 240, 0.35);
+    font-weight: 700;
+  }
+
+  .hero__sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--h-muted);
+    max-width: 40ch;
+  }
+
+  /* ─── CTAs ─── */
+  .hero__ctas {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--h-accent);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 7px;
+    border: 1px solid var(--h-accent);
+    transition: opacity 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+  }
+
+  .hero__btn-primary:hover {
+    opacity: 0.88;
+    box-shadow: 0 0 24px var(--h-accent-glow);
+  }
+
+  .hero__btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    color: var(--h-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 7px;
+    border: 1px solid var(--h-border);
+    transition: color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .hero__btn-secondary:hover {
+    color: var(--h-text);
+    border-color: var(--h-border-bright);
+  }
+
+  /* ─── Clients ─── */
+  .hero__clients {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--h-border);
+  }
+
+  .hero__clients-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6875rem;
+    color: var(--h-muted);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    opacity: 0.6;
+  }
+
+  .hero__clients-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__client-name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: rgba(240, 240, 240, 0.6);
+    letter-spacing: 0.01em;
+  }
+
+  .hero__clients-sep {
+    color: var(--h-border-bright);
+    font-size: 0.875rem;
+  }
+
+  /* ─── Visual panel ─── */
+  .hero__visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .hero__image-wrap {
+    position: absolute;
+    inset: 8% 4%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--h-border-bright);
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.75;
+    display: block;
+  }
+
+  .hero__image-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,10,15,0.25) 0%, rgba(8,10,15,0.55) 100%),
+      linear-gradient(90deg, rgba(8,10,15,0.4) 0%, transparent 60%);
+  }
+
+  /* ─── Cards ─── */
+  .hero__card {
+    position: absolute;
+    background: rgba(12, 14, 20, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--h-border-bright);
+    border-radius: 14px;
+    padding: 1.125rem 1.25rem;
+  }
+
+  /* ROAS card */
+  .hero__card--roas {
+    bottom: 16%;
+    left: -4%;
+    min-width: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hero__card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero__card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--h-accent-dim);
+    border: 1px solid rgba(79, 142, 247, 0.25);
+    flex-shrink: 0;
+  }
+
+  .hero__card-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6875rem;
+    color: var(--h-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__card-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--h-text);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .hero__card-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .hero__card-bar-track {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .hero__card-bar-fill {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, var(--h-accent), #7c3aed);
+    border-radius: 999px;
+    animation: bar-grow 1.2s ease-out 0.3s both;
+  }
+
+  @keyframes bar-grow {
+    from { width: 0; }
+    to   { width: 72%; }
+  }
+
+  .hero__card-bar-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.625rem;
+    color: var(--h-muted);
+    opacity: 0.5;
+    letter-spacing: 0.03em;
+  }
+
+  /* Approach card */
+  .hero__card--approach {
+    top: 12%;
+    right: -2%;
+    min-width: 220px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  .hero__approach-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .hero__approach-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--h-accent);
+    box-shadow: 0 0 8px var(--h-accent-glow);
+  }
+
+  .hero__approach-line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--h-accent), transparent);
+    opacity: 0.4;
+  }
+
+  .hero__approach-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--h-muted);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .hero__approach-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--h-text);
+    margin-top: 0.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* Pill */
+  .hero__pill {
+    position: absolute;
+    top: 36%;
+    right: -5%;
+    background: rgba(12, 14, 20, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--h-border-bright);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .hero__pill-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--h-text);
+  }
+
+  .hero__pill-sep {
+    color: var(--h-border-bright);
+    font-size: 0.75rem;
+  }
+
+  .hero__pill-text {
+    font-size: 0.8rem;
+    color: var(--h-muted);
+  }
+
+  /* Badge */
+  .hero__badge {
+    position: absolute;
+    bottom: 7%;
+    right: 6%;
+    background: rgba(12, 14, 20, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--h-border);
+    border-radius: 999px;
+    padding: 0.375rem 0.875rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--h-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .hero__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--h-green);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Decorative rings */
+  .hero__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--h-border);
+    pointer-events: none;
+  }
+
+  .hero__ring--1 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: rgba(79, 142, 247, 0.08);
+  }
+
+  .hero__ring--2 {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: rgba(79, 142, 247, 0.04);
+  }
+
+  /* ─── Entrance animations ─── */
+  .hero__copy > * {
+    animation: fade-up 0.6s ease-out both;
+  }
+
+  .hero__copy > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero__copy > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero__copy > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero__copy > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero__copy > *:nth-child(5) { animation-delay: 0.45s; }
+
+  .hero__card,
+  .hero__pill,
+  .hero__badge {
+    animation: fade-scale 0.5s ease-out both;
+  }
+
+  .hero__card--approach { animation-delay: 0.5s; }
+  .hero__card--roas     { animation-delay: 0.65s; }
+  .hero__pill           { animation-delay: 0.8s; }
+  .hero__badge          { animation-delay: 0.95s; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-scale {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 767px) {
+    .hero {
+      min-height: unset;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .hero__headline {
+      font-size: clamp(2.5rem, 9vw, 3.75rem);
+    }
+
+    .hero__visual {
+      height: 360px;
+    }
+
+    .hero__card--roas {
+      left: 0;
+      bottom: 8%;
+    }
+
+    .hero__pill {
+      right: 0;
+    }
+
+    .hero__sub {
+      max-width: none;
+    }
+  }
+</style>

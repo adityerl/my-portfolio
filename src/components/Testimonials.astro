@@ -1,0 +1,229 @@
+---
+const testimonials = [
+  {
+    quote:
+      'ROAS Meta Ads kami naik drastis setelah Aditya masuk. Pendekatannya sangat terstruktur — mulai dari audit, strategi kreatif, sampai optimasi harian. Kami tidak perlu khawatir soal iklan lagi.',
+    name: 'Reza Firmansyah',
+    role: 'Founder, Moorgen Indonesia',
+    initials: 'RF',
+  },
+  {
+    quote:
+      'Aditya berhasil membangun pipeline B2B kami dari nol lewat Google SEM. Dalam 3 bulan, jumlah prospek qualified meningkat signifikan dan cost per lead jauh lebih efisien dari ekspektasi kami.',
+    name: 'Sinta Kusuma',
+    role: 'Marketing Manager, Wholesome Lab',
+    initials: 'SK',
+  },
+  {
+    quote:
+      'Strategi konten yang Aditya buat untuk datalake.id benar-benar berdampak. Puluhan artikel berhasil masuk halaman pertama Google dan menjadi sumber traffic organik terbesar kami sampai sekarang.',
+    name: 'Bagas Prasetyo',
+    role: 'CEO, datalake.id',
+    initials: 'BP',
+  },
+];
+---
+
+<section id="testimonials" class="testimonials">
+  <div class="container">
+
+    <div class="testimonials__header">
+      <span class="testimonials__label">
+        <span class="testimonials__label-dot"></span>
+        Testimonials
+      </span>
+      <h2 class="testimonials__heading">What clients say</h2>
+      <p class="testimonials__sub">Kata mereka yang sudah merasakan hasilnya.</p>
+    </div>
+
+    <div class="testimonials__grid">
+      {testimonials.map((t) => (
+        <article class="testimonials__card">
+          <svg class="testimonials__quote-icon" width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+            <path d="M0 20V12.667C0 5.556 3.778 1.333 11.333 0l1.334 2C9.333 3.111 7.556 5.222 7.111 8H12V20H0zm16 0V12.667C16 5.556 19.778 1.333 27.333 0l1.334 2c-3.334 1.111-5.111 3.222-5.556 6H28V20H16z" fill="currentColor"/>
+          </svg>
+          <p class="testimonials__quote">{t.quote}</p>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar" aria-hidden="true">{t.initials}</div>
+            <div>
+              <div class="testimonials__name">{t.name}</div>
+              <div class="testimonials__role">{t.role}</div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    --h-bg: #080a0f;
+    --h-surface: rgba(255, 255, 255, 0.035);
+    --h-border: rgba(255, 255, 255, 0.08);
+    --h-border-bright: rgba(255, 255, 255, 0.14);
+    --h-text: #f0f0f0;
+    --h-muted: rgba(240, 240, 240, 0.45);
+    --h-accent: #4F8EF7;
+    --h-accent-dim: rgba(79, 142, 247, 0.12);
+    --h-accent-glow: rgba(79, 142, 247, 0.25);
+
+    background-color: var(--h-bg);
+    position: relative;
+  }
+
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--h-border-bright), transparent);
+  }
+
+  /* ─── Header ─── */
+  .testimonials__header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .testimonials__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--h-muted);
+    background: var(--h-surface);
+    border: 1px solid var(--h-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.875rem;
+  }
+
+  .testimonials__label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--h-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--h-accent-glow);
+  }
+
+  .testimonials__heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    color: var(--h-text);
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .testimonials__sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--h-muted);
+    margin: 0;
+  }
+
+  /* ─── Grid ─── */
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ─── Card ─── */
+  .testimonials__card {
+    background-color: var(--h-surface);
+    border: 1px solid var(--h-border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+  }
+
+  .testimonials__card:hover {
+    border-color: var(--h-border-bright);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Quote icon */
+  .testimonials__quote-icon {
+    color: var(--h-accent);
+    opacity: 0.4;
+    flex-shrink: 0;
+    width: 22px;
+    height: auto;
+  }
+
+  .testimonials__quote {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: rgba(240, 240, 240, 0.65);
+    flex: 1;
+  }
+
+  /* ─── Author ─── */
+  .testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--h-border);
+  }
+
+  .testimonials__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--h-accent-dim);
+    border: 1px solid rgba(79, 142, 247, 0.35);
+    color: var(--h-accent);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.03em;
+  }
+
+  .testimonials__name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--h-text);
+  }
+
+  .testimonials__role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--h-muted);
+    margin-top: 0.125rem;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 1023px) {
+    .testimonials__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .testimonials__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
